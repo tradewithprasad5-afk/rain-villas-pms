@@ -15,181 +15,40 @@ interface CalendarGridProps {
   month: number;
   year: number;
   bookings: Booking[];
+  villas: string[];
   onSelectDay?: (date: Date) => void;
 }
 
-const weekDays = [
-  "Sun",
-  "Mon",
-  "Tue",
-  "Wed",
-  "Thu",
-  "Fri",
-  "Sat",
-];
+const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-export default function CalendarGrid({
-  month,
-  year,
-  bookings,
-  onSelectDay,
-}: CalendarGridProps) {
-
+export default function CalendarGrid({ month, year, bookings, villas, onSelectDay }: CalendarGridProps) {
   const firstDay = new Date(year, month, 1).getDay();
-
-  const daysInMonth = new Date(
-    year,
-    month + 1,
-    0
-  ).getDate();
-
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
   const cells: (number | null)[] = [];
+  for (let i = 0; i < firstDay; i++) cells.push(null);
+  for (let day = 1; day <= daysInMonth; day++) cells.push(day);
+  while (cells.length % 7 !== 0) cells.push(null);
 
-  for (let i = 0; i < firstDay; i++) {
-    cells.push(null);
+  function getBooking(villa: string, day: number) {
+    const current = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    return bookings.find((booking) => (booking.villa === villa || booking.villa === "All Villas" || booking.villa === "Both Villas") && booking.status !== "Cancelled" && current >= booking.checkIn && current < booking.checkOut);
   }
 
-  for (let day = 1; day <= daysInMonth; day++) {
-    cells.push(day);
-  }
-
-  while (cells.length % 7 !== 0) {
-    cells.push(null);
-  }
-
-  function getBooking(
-    villa: string,
-    day: number
-  ) {
-
-    const current = `${year}-${String(
-      month + 1
-    ).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-
-    return bookings.find((booking) =>
-
-      booking.villa === villa &&
-      booking.status !== "Cancelled" &&
-      current >= booking.checkIn &&
-      current < booking.checkOut
-
-    );
-
-  }
-
-  
-  
-    return (
-  <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-sm">
-
-      {/* Week Header */}
-
+  return (
+    <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-sm">
       <div className="grid grid-cols-7 bg-slate-100">
-
-        {weekDays.map((day) => (
-
-          <div
-            key={day}
-            className="border-b py-2 text-center text-[10px] sm:text-xs font-semibold text-slate-600 sm:p-4 sm:text-base"
-          >
-            {day}
-          </div>
-
-        ))}
-
+        {weekDays.map((day) => <div key={day} className="border-b py-2 text-center text-[10px] font-semibold text-slate-600 sm:p-4 sm:text-base">{day}</div>)}
       </div>
-
-      {/* Calendar */}
-
       <div className="grid grid-cols-7">
-
         {cells.map((day, index) => (
-
-          <div
-            key={index}
-            className="min-h-[56px] sm:min-h-[140px] border"
-          >
-
-            {day && (
-
-              <DayCell
-  day={day}
-  month={month}
-  year={year}
-  paradise={getBooking(
-    "Rain Paradise",
-    day
-  )}
-  heaven={getBooking(
-    "Rain Heaven",
-    day
-  )}
-  onClick={() =>
-    onSelectDay?.(
-      new Date(
-        year,
-        month,
-        day
-      )
-    )
-  }
-/>
-
-            )}
-
+          <div key={index} className="min-h-[72px] border sm:min-h-[140px]">
+            {day && <DayCell day={day} month={month} year={year} villaBookings={villas.map((villa) => ({ villa, booking: getBooking(villa, day) }))} onClick={() => onSelectDay?.(new Date(year, month, day))} />}
           </div>
-
         ))}
-
       </div>
-
-      {/* Bottom Legend */}
-
-      <div className="border-t bg-slate-50 p-3 sm:p-5">
-
-        <div className="flex flex-wrap gap-4 sm:gap-8">
-
-          <div className="flex items-center gap-2 sm:gap-3">
-
-            <div className="flex h-7 w-7 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-green-100 text-xs sm:text-base font-semibold text-green-700">
-              RP
-            </div>
-
-            <div>
-              <p className="text-xs sm:text-base font-medium">
-                Rain Paradise
-              </p>
-
-              <p className="text-[11px] sm:text-sm text-slate-500">
-                Ground Floor
-              </p>
-            </div>
-
-          </div>
-
-          <div className="flex items-center gap-2 sm:gap-3">
-
-            <div className="flex h-7 w-7 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs sm:text-base font-semibold text-blue-700">
-              RH
-            </div>
-
-            <div>
-              <p className="text-xs sm:text-base font-medium">
-                Rain Heaven
-              </p>
-
-              <p className="text-[11px] sm:text-sm text-slate-500">
-                First Floor
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
+      <div className="flex flex-wrap gap-3 border-t bg-slate-50 p-3 sm:gap-6 sm:p-5">
+        {villas.map((villa, index) => <div key={villa} className="flex items-center gap-2 text-xs font-medium sm:text-sm"><span className={`h-3 w-3 rounded-full ${["bg-emerald-600", "bg-blue-600", "bg-violet-600"][index]}`} />{villa}</div>)}
       </div>
-
     </div>
-  
-);
+  );
 }
