@@ -32,14 +32,11 @@ export default function DashboardPage() {
   const [advanceReceived, setAdvanceReceived] = useState(0);
   const [pendingBalance, setPendingBalance] = useState(0);
 
-  const [paradiseOccupied, setParadiseOccupied] = useState(false);
-  const [heavenOccupied, setHeavenOccupied] = useState(false);
-
-  const [paradiseGuest, setParadiseGuest] = useState("");
-  const [heavenGuest, setHeavenGuest] = useState("");
-
-  const [paradiseCheckout, setParadiseCheckout] = useState("");
-  const [heavenCheckout, setHeavenCheckout] = useState("");
+  const [villaOccupancy, setVillaOccupancy] = useState([
+    { name: "Green Wood Villa", occupied: false },
+    { name: "Mountain Villa", occupied: false },
+    { name: "Infinity Villa", occupied: false },
+  ]);
 
   const [activities, setActivities] = useState<Activity[]>([]);
   const [todayBalanceDue, setTodayBalanceDue] = useState<Booking[]>([]);
@@ -147,14 +144,15 @@ const currentHour = now.getHours();
 
 const CHECK_OUT_HOUR = 11;
 
-    setParadiseOccupied(false);
-    setHeavenOccupied(false);
-
-    setParadiseGuest("");
-    setHeavenGuest("");
-
-    setParadiseCheckout("");
-    setHeavenCheckout("");
+    setVillaOccupancy(["Green Wood Villa", "Mountain Villa", "Infinity Villa"].map((name) => ({
+      name,
+      occupied: data.some((booking) =>
+        booking.status === "Confirmed" &&
+        (booking.villa === name || booking.villa === "All Villas" || booking.villa === "Both Villas") &&
+        booking.checkIn <= today &&
+        (booking.checkOut > today || (booking.checkOut === today && currentHour < CHECK_OUT_HOUR))
+      ),
+    })));
 
     const activityList: Activity[] = [];
     const balanceDueToday: Booking[] = [];
@@ -168,34 +166,6 @@ booking.balanceAmount > 0
   balanceDueToday.push(booking);
 }
       if (booking.status !== "Confirmed") return;
-
-      const paradiseOccupied =
-  booking.villa === "Rain Paradise" &&
-  booking.checkIn <= today &&
-  (
-    booking.checkOut > today ||
-    (booking.checkOut === today && currentHour < CHECK_OUT_HOUR)
-  );
-
-if (paradiseOccupied) {
-        setParadiseOccupied(true);
-        setParadiseGuest(booking.customerName);
-        setParadiseCheckout(booking.checkOut);
-      }
-
-      const heavenOccupied =
-  booking.villa === "Rain Heaven" &&
-  booking.checkIn <= today &&
-  (
-    booking.checkOut > today ||
-    (booking.checkOut === today && currentHour < CHECK_OUT_HOUR)
-  );
-
-if (heavenOccupied) {
-        setHeavenOccupied(true);
-        setHeavenGuest(booking.customerName);
-        setHeavenCheckout(booking.checkOut);
-      }
 
       if (booking.checkIn === today) {
         activityList.push({
@@ -240,8 +210,7 @@ if (heavenOccupied) {
             totalRevenue={totalRevenue}
             advanceReceived={advanceReceived}
             pendingBalance={pendingBalance}
-            paradiseOccupied={paradiseOccupied}
-            heavenOccupied={heavenOccupied}
+            villaOccupancy={villaOccupancy}
           />
 
           <RevenueChart
