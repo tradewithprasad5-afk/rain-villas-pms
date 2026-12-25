@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "./AuthProvider";
 
-const ADMIN_EMAIL = "rainvilla.igatpuri@gmail.com";
+const ADMIN_EMAIL = "vicharetejas9@gmail.com";
 
 export default function ProtectedRoute({
   children,
