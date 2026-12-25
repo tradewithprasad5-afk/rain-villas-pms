@@ -188,6 +188,7 @@ export default function BookingModal({
               >
                 <option>Green Wood Villa</option>
                 <option>Mountain Villa</option>
+                <option>Infinity Villa</option>
 
                 {/* Both Villas is available for NEW and EDIT bookings. */}
 
