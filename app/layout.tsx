@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "The Rain Villa",
-  description: "Luxury Villa Booking & Guest Consent",
+  title: "Green Woods PMS",
+  description: "Green Woods Property Management System",
 };
 
 export default function RootLayout({
