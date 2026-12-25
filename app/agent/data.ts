@@ -3,13 +3,13 @@ import { Villa } from "./types";
 export const villas: Villa[] = [
   {
     id: "rain-paradise",
-    name: "Rain Paradise",
+    name: "Green Wood Villa",
     floor: "Ground Floor",
     capacity: 6,
   },
   {
     id: "rain-heaven",
-    name: "Rain Heaven",
+    name: "Mountain Villa",
     floor: "First Floor",
     capacity: 8,
   },
