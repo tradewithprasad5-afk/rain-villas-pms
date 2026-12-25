@@ -4,12 +4,13 @@ import { getAuth } from "firebase/auth";
 import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBjuAHPK5Q0L2X3poGLzUjbWnjcgyqD478",
-  authDomain: "the-5ive-ventures-pms.firebaseapp.com",
-  projectId: "the-5ive-ventures-pms",
-  storageBucket: "the-5ive-ventures-pms.firebasestorage.app",
-  messagingSenderId: "769887410350",
-  appId: "1:769887410350:web:a04c149fd27db2ada3f53f",
+  apiKey: "AIzaSyCSKJAPS2iCi50BZdTuVZYRhc9B0VtgRfg",
+  authDomain: "green-woods-pms.firebaseapp.com",
+  projectId: "green-woods-pms",
+  storageBucket: "green-woods-pms.firebasestorage.app",
+  messagingSenderId: "763660116191",
+  appId: "1:763660116191:web:d1053df38b590586d9c96a",
+  measurementId: "G-8W2YQR49PF",
 };
 
 const app =
