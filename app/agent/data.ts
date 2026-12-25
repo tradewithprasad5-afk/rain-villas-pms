@@ -13,4 +13,10 @@ export const villas: Villa[] = [
     floor: "First Floor",
     capacity: 8,
   },
+  {
+    id: "infinity-villa",
+    name: "Infinity Villa",
+    floor: "Not specified",
+    capacity: 0,
+  },
 ];
