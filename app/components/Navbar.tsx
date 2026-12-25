@@ -34,7 +34,7 @@ const pageTitle = useMemo(() => {
   if (pathname.startsWith("/consents")) return "Guest Consents";
   if (pathname.startsWith("/settings")) return "Settings";
 
-  return "Rain Villa PMS";
+  return "Green Woods PMS";
 }, [pathname]);
 
   // Today's Date
