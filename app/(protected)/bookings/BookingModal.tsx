@@ -186,8 +186,8 @@ export default function BookingModal({
                 onChange={(e) => setVilla(e.target.value)}
                 className="w-full rounded-lg border p-2.5 text-sm sm:p-3 sm:text-base"
               >
-                <option>Rain Paradise</option>
-                <option>Rain Heaven</option>
+                <option>Green Wood Villa</option>
+                <option>Mountain Villa</option>
 
                 {/* Both Villas is available for NEW and EDIT bookings. */}
 
@@ -203,7 +203,7 @@ export default function BookingModal({
               <>
                 <div>
                   <label className="mb-1 block text-sm font-medium sm:text-base">
-                    Rain Paradise Amount
+                    Green Wood Villa Amount
                   </label>
 
                   <input
@@ -230,7 +230,7 @@ export default function BookingModal({
 
                 <div>
                   <label className="mb-1 block text-sm font-medium sm:text-base">
-                    Rain Heaven Amount
+                    Mountain Villa Amount
                   </label>
 
                   <input
