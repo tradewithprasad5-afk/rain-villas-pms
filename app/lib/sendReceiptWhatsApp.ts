@@ -30,7 +30,7 @@ export async function sendReceiptWhatsApp(booking: any) {
 
     const message = `Dear ${booking.customerName},
 
-Thank you for choosing Rain Villa 🌿
+Thank you for choosing Green Woods 🌿
 
 Please find your booking receipt below.
 
@@ -39,7 +39,7 @@ Booking No: ${booking.bookingNumber}
 ${receiptUrl}
 
 Regards,
-Rain Villa`;
+Green Woods`;
 
     window.location.href =
   `https://wa.me/91${phone}?text=${encodeURIComponent(message)}`;
