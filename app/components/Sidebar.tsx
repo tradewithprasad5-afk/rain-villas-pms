@@ -50,7 +50,7 @@ export default function Sidebar({
     {!collapsed && (
       <div>
         <h1 className="text-lg font-bold text-white">
-          Rain Villa PMS
+          Green Woods PMS
         </h1>
 
         <p className="text-xs text-slate-400">
