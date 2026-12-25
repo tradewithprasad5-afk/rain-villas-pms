@@ -58,11 +58,11 @@ export default function DashboardHeader({
 
         <div>
           <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-slate-900">
-            Rain Villa Dashboard
+            Green Woods PMS Dashboard
           </h1>
 
           <p className="mt-1 text-xs sm:text-sm text-slate-500">
-            Here&apos;s what&apos;s happening at Rain Villa today.
+            Here&apos;s what&apos;s happening at Green Woods today.
           </p>
         </div>
 
