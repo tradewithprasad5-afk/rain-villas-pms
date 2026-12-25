@@ -304,7 +304,7 @@ if (Capacitor.getPlatform() === "web") {
 
   await Share.share({
     title: "Reports Export",
-    text: "Rain Villa PMS Report",
+    text: "Green Woods PMS Report",
     url: result.uri,
     dialogTitle: "Save or Share Report",
   });
